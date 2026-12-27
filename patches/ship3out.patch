@@ -1,0 +1,22 @@
+diff --git a/src/n3ds/gpu_c3d.c b/src/n3ds/gpu_c3d.c
+index b9f6b62..1c3e99b 100644
+--- a/src/n3ds/gpu_c3d.c
++++ b/src/n3ds/gpu_c3d.c
+@@ -37,7 +37,7 @@
+ 
+ enum { KIND_FLAT, KIND_TEX, KIND_TEX_RAW, KIND_UPLOAD };
+ enum { OPAQUE = 255 };
+-enum { BUFFERS_MAX = 4, SETS = 3, VERTS_MAX = 90000, CMDS_MAX = 12000, ARENA_BYTES = 3 << 20 };
++enum { BUFFERS_MAX = 4, SETS = 3, VERTS_MAX = 45000, CMDS_MAX = 12000, ARENA_BYTES = 1 << 20 };
+ /* Texture blocks: 32..256 texels square at any 16-texel origin, by class. */
+ enum { CLASSES = 4, BLOCK_HASH = 4096 };
+ static const int class_size[CLASSES] = {32, 64, 128, 256};
+@@ -894,7 +894,7 @@ bool n3ds_gpu_init(void)
+             {2, &atlas_128, 64, 8, 0},
+         };
+         bool small_ok = C3D_TexInit(&atlas_small, 1024, 1024, GPU_RGBA8);
+-        bool big_ok = C3D_TexInit(&atlas_128, 1024, 1024, GPU_RGBA8);
++        bool big_ok = false; /* O3DS test: 4 MB */
+         for (int cls = 0; cls < CLASSES - 1; ++cls) {
+             class_first[cls] = nblocks;
+             for (size_t p = 0; p < sizeof pools / sizeof *pools; ++p) {

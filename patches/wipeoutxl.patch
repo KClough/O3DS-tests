@@ -1,0 +1,46 @@
+diff --git a/game/src/portfar.c b/game/src/portfar.c
+index 0e91771..f1a5b45 100644
+--- a/game/src/portfar.c
++++ b/game/src/portfar.c
+@@ -27,7 +27,7 @@ extern Shadow    *shadowData;
+ #define FAR_BUCKETS  16384
+ #define FAR_START    ((double)FAR_ENTRY * 4) /* the depth of FAR_ENTRY for the track's slots */
+ #define FAR_STEP     32.0                    /* depth units per far bucket */
+-#define ARENA_BYTES  (6 << 20)               /* primitives per screen */
++#define ARENA_BYTES  (3 << 20)               /* primitives per screen */
+ #define MARK_SLOTS   1024                    /* objects marked per frame */
+ #define NEAR_BYTES   (256 << 10)             /* PortNearAlloc's, per screen */
+ 
+diff --git a/platform/psx/gte.c b/platform/psx/gte.c
+index a806ffa..1a330c1 100644
+--- a/platform/psx/gte.c
++++ b/platform/psx/gte.c
+@@ -237,8 +237,8 @@ static uint32_t Divide(uint32_t h, uint32_t sz3)
+    rather than a projection finds nothing, or only a projection made far from
+    the primitive's others, and is drawn as given. */
+ 
+-#define PRECISE_SLOTS 262144  /* hash of screen positions */
+-#define PRECISE_RECORDS 131072 /* projections of one frame */
++#define PRECISE_SLOTS 131072  /* hash of screen positions */
++#define PRECISE_RECORDS 65536 /* projections of one frame */
+ #define PRECISE_CANDIDATES 16 /* projections considered per vertex */
+ #define PRECISE_SPREAD 1024   /* projections apart that still make one primitive */
+ 
+@@ -260,7 +260,7 @@ typedef struct PreciseRecord {
+ 
+ /* Exact links: the renderers that build packets from projections bind each packet vertex (the
+    address of its xy word) to the projection it came from, for this frame. */
+-#define BINDING_SLOTS 262144
++#define BINDING_SLOTS 131072
+ typedef struct Binding {
+     const void *address;
+     uint32_t frame;
+@@ -362,7 +362,7 @@ static int32_t HandleRecord(uint32_t handle);
+ static uint64_t pendingKey[3];
+ static int keepPast;
+ 
+-#define PAST_SLOTS 262144
++#define PAST_SLOTS 131072
+ typedef struct PastEntry {
+     uint64_t key;      /* 0: empty */
+     uint32_t frame;    /* the past frame it belongs to */

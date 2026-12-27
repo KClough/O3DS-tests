@@ -1,0 +1,4 @@
+*.cia
+*.elf
+*.zip
+__pycache__/

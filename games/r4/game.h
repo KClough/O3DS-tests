@@ -1,0 +1,8 @@
+#include "../../logger/settings.h"
+#define O3_ID "r4"
+#define O3_TITLE "Ridge Racer Type 4"
+#define O3_RUNS (1<<1 | 1<<2)
+#define O3_CLAIM_NEW 1
+#define O3_HINT "Do a race."
+static void o3_settings(int run, O3Say say) { (void)run; (void)say; }
+static void o3_thread_made(void) {}

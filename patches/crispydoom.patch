@@ -1,0 +1,13 @@
+diff --git a/src/n3ds.c b/src/n3ds.c
+index 1f006541..8de6a848 100644
+--- a/src/n3ds.c
++++ b/src/n3ds.c
+@@ -1871,6 +1871,8 @@ boolean N3DS_PickGame(int *argc, char ***argv)
+     }
+ #endif
+ 
++    for (int k = 1; k < *argc && i < (int) arrlen(args) - 1; k++)
++        args[i++] = (*argv)[k];   // O3DS test: the run's own arguments
+     args[i] = NULL;
+     *argc = i;
+     *argv = args;

@@ -1,0 +1,4 @@
+- `art.py`: the plain test icon and banner
+- `o3ds.rsf`, `o3ds-r4.rsf`: the CIA settings (80 MB, 268 MHz, no third core)
+- `patch_interp.py`, `patch_superchase.py`: take the translated game code out of the arcade builds
+- `romscan.py`: looks for pieces of a ROM set in a program

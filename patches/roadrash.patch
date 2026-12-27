@@ -1,0 +1,13 @@
+diff --git a/port/3ds/main_3ds.c b/port/3ds/main_3ds.c
+index 2bdb01d..864d12a 100644
+--- a/port/3ds/main_3ds.c
++++ b/port/3ds/main_3ds.c
+@@ -14,7 +14,7 @@
+ 
+ #define ROOT "sdmc:/3ds/rrj"
+ u32 __stacksize__ = 1 << 20;
+-u32 __ctru_heap_size = 40 << 20;
++u32 __ctru_heap_size = 28 << 20;
+ char gPortDataDir[PORT_PATH_MAX] = ROOT;
+ N3dsTune n3ds_tune = {.aa = 1, .smooth = 1, .stereo_plane = 140, .stereo_strength = 10};
+ int Game_Main(void);

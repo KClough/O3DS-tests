@@ -1,0 +1,55 @@
+diff --git a/source/build/src/n3dsbits.cpp b/source/build/src/n3dsbits.cpp
+index 135ba6e00..d6130d48e 100644
+--- a/source/build/src/n3dsbits.cpp
++++ b/source/build/src/n3dsbits.cpp
+@@ -270,7 +270,7 @@ static void RestoreBottomBacklight(void)
+ // (the New 3DS), 20 MB for the linear heap. With less, half and half, at
+ // most 32 MB linear.
+ #define N3DS_LINEAR_SMALL (20u << 20)
+-#define N3DS_LINEAR_DEFAULT (32u << 20)
++#define N3DS_LINEAR_DEFAULT (14u << 20)
+ #define N3DS_SMALL_LINEAR_FROM (96u << 20)
+ 
+ extern "C" char *fake_heap_start, *fake_heap_end;
+diff --git a/source/duke3d/src/config.cpp b/source/duke3d/src/config.cpp
+index 8561664b7..ea707bb71 100644
+--- a/source/duke3d/src/config.cpp
++++ b/source/duke3d/src/config.cpp
+@@ -843,7 +843,7 @@ int CONFIG_ReadSetup(void)
+     int32_t cachesize;
+     SCRIPT_GetNumber(ud.config.scripthandle, "Setup", "CacheSize", &cachesize);
+ 
+-    if (cachesize > MAXCACHE1DSIZE)
++    if (0 && cachesize > MAXCACHE1DSIZE) // O3DS test: not the size of the New 3DS
+         MAXCACHE1DSIZE = cachesize;
+ 
+     if (g_noSetup == 0 && g_modDir[0] == '/')
+diff --git a/source/duke3d/src/game.cpp b/source/duke3d/src/game.cpp
+index 29317864d..4550e7e4d 100644
+--- a/source/duke3d/src/game.cpp
++++ b/source/duke3d/src/game.cpp
+@@ -103,7 +103,7 @@ int32_t g_Shareware = 0;
+ // how much of that is needed for the underlying OS and things like SDL instead of guessing
+ #if defined __3DS__
+ // About 80 MB for everything on the New 3DS; the shareware's art is 10 MB.
+-int32_t MAXCACHE1DSIZE = (32*1024*1024);
++int32_t MAXCACHE1DSIZE = (14*1024*1024);
+ #elif !defined GEKKO
+ int32_t MAXCACHE1DSIZE = (96*1024*1024);
+ #else
+diff --git a/source/duke3d/src/sounds.cpp b/source/duke3d/src/sounds.cpp
+index b4bffd47f..b6543bbfe 100644
+--- a/source/duke3d/src/sounds.cpp
++++ b/source/duke3d/src/sounds.cpp
+@@ -141,8 +141,11 @@ void S_SoundShutdown(void)
+     }
+ }
+ 
++extern "C" int o3_low; // O3DS test: run 3 has no music
+ void S_MusicStartup(void)
+ {
++    if (o3_low) return;
++
+     int status;
+     if ((status = MUSIC_Init(ud.config.MusicDevice)) == MUSIC_Ok)
+     {
