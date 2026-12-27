@@ -45,7 +45,9 @@ Test versions of 23 New 3DS ports. They write a log that shows whether each game
 | Aqua Jack | [aquajack-o3ds.cia](https://github.com/KClough/O3DS-tests/releases/download/v1/aquajack-o3ds.cia) | `aquajack.zip` | `/3ds/aquajack/` | 12-14 |
 | Super Chase | [superchase-o3ds.cia](https://github.com/KClough/O3DS-tests/releases/download/v1/superchase-o3ds.cia) | `superchs.zip` | `/3ds/superchase/` | run 2 only: 9-14 |
 
-The last column is run 1 in the Azahar emulator set to an original 3DS, over a short stretch. Expect a real console to be slower.
+The last column is run 1 in the Azahar emulator set to an original 3DS, over a short stretch, unless it says otherwise. Expect a real console to be slower.
+
+Run 2 moves some of the work to the second processor core. In the emulator that helps many of these games a lot: Ridge Racer Type 4 went from about 20 pictures a second to 30. The emulator is not reliable for that core, so **run 2 on a real console is the most useful result**.
 
 All the CIAs in one place: [release v1](https://github.com/KClough/O3DS-tests/releases/tag/v1).
 
